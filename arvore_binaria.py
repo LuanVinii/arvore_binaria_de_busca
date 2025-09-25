@@ -1,12 +1,14 @@
 class No:
     def __init__(self, valor, conexao_esquerda=None, conexao_direita=None):
+        # Cria um nó da árvore com valor e possíveis filhos
         self.valor = valor
         self.conexao_esquerda = conexao_esquerda
         self.conexao_direita = conexao_direita
 
     def imprimir(self, nivel=0, tipo="Raiz"):
+        # Exibe a árvore de forma visual no terminal
+        # Indica se o nó é Raiz, Nó intermediário ou Folha
         espaco = "    " * nivel
-
         if not self.conexao_esquerda and not self.conexao_direita:
             print(f"{espaco}{tipo} (Folha): {self.valor}")
         else:
@@ -19,15 +21,21 @@ class No:
 
 class ArvoreBinariaBusca:
     def __init__(self):
+        # Inicializa uma árvore vazia
         self.raiz = None
 
     def inserir(self, valor_inserido):
+        # Insere um valor na árvore
+        # Se a árvore estiver vazia, cria a raiz
+        # Caso contrário, chama a função recursiva para posicionar
         if self.raiz is None:
             self.raiz = No(valor_inserido)
         else:
             self.inserir_recursivo(self.raiz, valor_inserido)
 
     def inserir_recursivo(self, no_atual, valor_inserido):
+        # Função recursiva que percorre a árvore para inserir corretamente
+        # Valores menores vão para a esquerda, maiores para a direita
         if no_atual is None:
             return No(valor_inserido)
         elif valor_inserido < no_atual.valor:
@@ -37,11 +45,15 @@ class ArvoreBinariaBusca:
         return no_atual
 
     def buscar(self, valor_inserido):
+        # Procura um valor na árvore
+        # Retorna o nó correspondente ou None se não encontrado
         if self.raiz is None:
             return None
         return self.buscar_recursivo(self.raiz, valor_inserido)
 
     def buscar_recursivo(self, no_atual, valor_inserido):
+        # Percorre a árvore recursivamente para encontrar o valor
+        # Vai para esquerda se o valor é menor, direita se for maior
         if no_atual is None:
             return None
         if valor_inserido == no_atual.valor:
@@ -52,15 +64,17 @@ class ArvoreBinariaBusca:
             return self.buscar_recursivo(no_atual.conexao_direita, valor_inserido)
 
     def in_order(self):
+        # Chama a função recursiva para imprimir todos os valores em ordem crescente
         self.in_order_recursivo(self.raiz)
 
     def in_order_recursivo(self, no_atual):
+        # Percorre a árvore em ordem: esquerda, raiz, direita
+        # Isso garante que os valores sejam exibidos do menor para o maior
         if no_atual is None:
             return
         self.in_order_recursivo(no_atual.conexao_esquerda)
         print(no_atual.valor, end=' ')
         self.in_order_recursivo(no_atual.conexao_direita)
-
 
 if __name__ == "__main__":
     arvore = ArvoreBinariaBusca()
